@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Count Infinity Services — Empowering Enterprises</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ===== TOKENS ===== */
+:root {
+  --obsidian:   #0E0C0A;
+  --ink:        #1C1410;
+  --coffee:     #3C2410;
+  --platinum:   #FAF8F3;
+  --cream:      #F4EDD8;
+  --cream2:     #EDE3C8;
+  --marble:     #F7F2EA;
+  --gold:       #B8860B;
+  --gold-hi:    #C99B1A;
+  --gold-lt:    #DDB830;
+  --gold-grad:  linear-gradient(135deg,#CBAC28 0%,#8A6210 100%);
+  --gold-brd:   rgba(180,138,20,0.28);
+  --gold-bg:    rgba(180,138,20,0.07);
+  --t-body:     #241A0E;
+  --t-mid:      #5A4530;
+  --t-dim:      #877055;
+  --t-faint:    #A89070;
+  --border:     #DDD0A8;
+  --border-lt:  #EDE5C8;
+  --green:      #1A6B3A;
+  --red:        #A83030;
+  --serif:      'Cormorant Garamond', Georgia, serif;
+  --sans:       'Inter', system-ui, sans-serif;
+  --max-w: 1160px;
+  --side-pad: clamp(20px, 6vw, 80px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{background:var(--platinum);color:var(--t-body);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased;}
+button{font-family:var(--sans);cursor:pointer;border:none;outline:none;}
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;height:auto;}
+
+/* ===== SCROLL BAR ===== */
+.scroll-bar{position:fixed;top:0;left:0;right:0;height:2px;z-index:500;}
+.scroll-bar-fill{height:100%;width:0%;background:var(--gold-grad);transition:width .1s linear;}
+
+/* ===== PRELOADER ===== */
+.preloader{position:fixed;inset:0;z-index:9999;background:var(--obsidian);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .6s ease,visibility .6s ease;}
+.preloader.done{opacity:0;visibility:hidden;}
+.preloader-wordmark{font-family:var(--serif);font-size:38px;font-weight:300;color:#F5F0E0;letter-spacing:.12em;text-transform:uppercase;}
+.preloader-wordmark em{font-style:italic;background:linear-gradient(135deg,#CBAC28,#8A6210);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.preloader-bar{width:140px;height:1px;background:rgba(255,255,255,0.12);overflow:hidden;}
+.preloader-bar-fill{height:100%;background:var(--gold-grad);animation:pload 1.4s ease forwards;}
+@keyframes pload{0%{width:0%}100%{width:100%}}
+
+/* ===== TICKER ===== */
+.ticker{height:40px;background:#0E0C0A;overflow:hidden;display:flex;align-items:center;position:relative;}
+.ticker::before,.ticker::after{content:'';position:absolute;top:0;width:80px;height:100%;z-index:2;pointer-events:none;}
+.ticker::before{left:0;background:linear-gradient(to right,#0E0C0A,transparent);}
+.ticker::after{right:0;background:linear-gradient(to left,#0E0C0A,transparent);}
+.ticker-track{display:flex;align-items:center;white-space:nowrap;animation:ticker-scroll 100s linear infinite;}
+.ticker-track:hover{animation-play-state:paused;}
+@keyframes ticker-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.t-item{display:inline-flex;align-items:center;gap:6px;padding-right:2.5rem;font-size:11.5px;font-weight:500;color:rgba(255,245,210,0.75);flex-shrink:0;}
+.t-lbl{color:rgba(255,245,210,0.38);font-size:10px;letter-spacing:.08em;margin-right:2px;}
+.t-up{color:#6EDA8C;}.t-dn{color:#F08080;}.t-neu{color:#E8C040;}
+.t-sep{display:inline-block;width:1px;height:14px;background:rgba(180,138,20,0.22);margin-right:2.5rem;vertical-align:middle;flex-shrink:0;}
+
+/* ===== NAVBAR ===== */
+.nav{position:sticky;top:0;z-index:400;height:72px;display:flex;align-items:center;padding:0 var(--side-pad);background:rgba(250,248,243,0.97);backdrop-filter:blur(24px);border-bottom:1px solid var(--border-lt);transition:height .2s ease;}
+.nav.scrolled{height:58px;}
+.nav-inner{width:100%;max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;}
+.nav-logo{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.nav-logo svg{width:36px;height:36px;}
+.nav-logo-text .t1{font-size:11px;font-weight:600;color:var(--obsidian);letter-spacing:.1em;text-transform:uppercase;line-height:1;}
+.nav-logo-text .t2{font-size:11px;font-weight:700;color:var(--gold-hi);letter-spacing:.1em;text-transform:uppercase;line-height:1;}
+.nav-logo-text .t3{font-size:8.5px;color:var(--t-faint);letter-spacing:.18em;text-transform:uppercase;margin-top:2px;}
+.nav-center{flex:1;display:flex;justify-content:center;align-items:center;gap:0;position:relative;}
+.nav-pill-bg{position:absolute;height:100%;border-radius:6px;background:var(--gold-bg);z-index:0;transition:transform .35s cubic-bezier(.16,.84,.44,1),width .35s cubic-bezier(.16,.84,.44,1),opacity .2s;opacity:0;}
+.nav-link{font-size:13px;font-weight:500;color:var(--t-mid);padding:8px 14px;border-radius:6px;cursor:pointer;background:none;border:none;font-family:var(--sans);position:relative;z-index:1;transition:color .15s;white-space:nowrap;}
+.nav-link:hover{color:var(--obsidian);}
+.nav-link.active{color:var(--gold-hi);font-weight:600;}
+.nav-right{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.nav-login{font-size:12.5px;font-weight:500;color:var(--t-mid);cursor:pointer;background:none;border:none;font-family:var(--sans);transition:color .15s;}
+.nav-login:hover{color:var(--gold-hi);}
+.nav-divider{width:1px;height:16px;background:var(--border);}
+.nav-cta{padding:8px 20px;background:var(--gold-grad);color:#FBF5E8;font-size:12.5px;font-weight:600;border-radius:100px;letter-spacing:.03em;box-shadow:0 2px 10px rgba(180,138,20,0.28);transition:opacity .15s,transform .1s;}
+.nav-cta:hover{opacity:.9;transform:translateY(-1px);}
+.nav-burger{display:none;flex-direction:column;gap:5px;width:22px;cursor:pointer;background:none;border:none;padding:8px 0;}
+.nav-burger span{display:block;width:100%;height:1.5px;background:var(--obsidian);transition:transform .25s,opacity .25s;}
+.nav-burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.nav-burger.open span:nth-child(2){opacity:0;}
+.nav-burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.nav-mobile-panel{position:fixed;top:0;right:0;height:100vh;width:min(80vw,300px);background:var(--platinum);z-index:600;box-shadow:-8px 0 40px rgba(14,12,10,0.16);padding:88px 24px 32px;display:flex;flex-direction:column;gap:4px;transform:translateX(100%);transition:transform .35s cubic-bezier(.16,.84,.44,1);}
+.nav-mobile-panel.open{transform:translateX(0);}
+.nav-mobile-panel .nav-link{display:block;width:100%;padding:14px 12px;font-size:14px;border-bottom:1px solid var(--border-lt);border-radius:0;}
+.nav-mobile-scrim{position:fixed;inset:0;background:rgba(14,12,10,0.38);z-index:500;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;pointer-events:none;}
+.nav-mobile-scrim.open{opacity:1;visibility:visible;pointer-events:auto;}
+
+/* ===== LOGIN MODAL ===== */
+.modal-scrim{position:fixed;inset:0;z-index:800;background:rgba(14,12,10,0.55);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;backdrop-filter:blur(4px);}
+.modal-scrim.open{opacity:1;visibility:visible;}
+.modal-card{background:var(--platinum);border:1px solid var(--gold-brd);border-radius:20px;padding:48px 40px;max-width:360px;width:90%;text-align:center;box-shadow:0 16px 60px rgba(14,12,10,0.16);position:relative;transform:scale(.93) translateY(12px);transition:transform .3s cubic-bezier(.16,.84,.44,1);}
+.modal-scrim.open .modal-card{transform:scale(1) translateY(0);}
+.modal-close{position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:50%;background:var(--gold-bg);display:flex;align-items:center;justify-content:center;color:var(--t-mid);cursor:pointer;border:none;transition:background .15s;}
+.modal-close:hover{background:rgba(180,138,20,0.16);}
+.modal-icon{width:52px;height:52px;border-radius:50%;margin:0 auto 20px;background:var(--gold-grad);display:flex;align-items:center;justify-content:center;color:#1a1206;font-size:18px;}
+.modal-title{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--obsidian);margin-bottom:10px;}
+.modal-desc{font-size:13px;color:var(--t-mid);line-height:1.75;margin-bottom:24px;}
+.modal-btn{padding:10px 24px;border-radius:100px;background:var(--gold-grad);color:#1a1206;font-size:13px;font-weight:600;box-shadow:0 3px 14px rgba(180,138,20,0.28);}
+
+/* ===== HERO — full-bleed editorial ===== */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding:0 var(--side-pad) 0;
+  background: linear-gradient(148deg, var(--platinum) 0%, #F0E8D0 55%, #E8D8A8 100%);
+  position:relative;overflow:hidden;text-align:center;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 80% at -8% 55%, rgba(180,138,20,0.10) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 60% at 110% 25%, rgba(180,138,20,0.07) 0%, transparent 65%);
+}
+.hero-marble-bg{
+  position:absolute;inset:0;
+  background-image:radial-gradient(rgba(120,90,20,0.22) 1px, transparent 1.4px);
+  background-size:24px 24px;
+  -webkit-mask-image:linear-gradient(165deg,rgba(0,0,0,0.4) 0%,transparent 60%);
+  mask-image:linear-gradient(165deg,rgba(0,0,0,0.4) 0%,transparent 60%);
+  pointer-events:none;opacity:.45;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--coffee);
+  margin-bottom:28px;
+  padding-top:clamp(80px,14vh,140px);
+}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:32px;height:1px;background:rgba(180,138,20,0.40);}
+.hero-h1{
+  font-family:var(--serif);
+  font-size:clamp(64px,10.5vw,148px);
+  font-weight:300;line-height:.92;
+  color:var(--obsidian);
+  letter-spacing:-.01em;
+  margin-bottom:12px;
+}
+.hero-h1 em{font-style:italic;font-weight:300;background:linear-gradient(135deg,#CBAC28,#7A5210);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-h1 strong{font-weight:600;display:block;}
+.hero-tagline{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(14px,2vw,20px);font-weight:400;
+  color:var(--t-mid);letter-spacing:.04em;
+  margin-bottom:40px;
+}
+.hero-cta-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:0;}
+.hero-btn-p{
+  padding:13px 34px;border-radius:100px;background:var(--gold-grad);
+  color:#FBF5E8;font-size:13px;font-weight:600;letter-spacing:.04em;
+  box-shadow:0 4px 20px rgba(180,138,20,0.36);
+  transition:opacity .18s,transform .15s;position:relative;overflow:hidden;isolation:isolate;
+}
+.hero-btn-p::after{content:'';position:absolute;top:0;left:-130%;width:60%;height:100%;background:linear-gradient(115deg,transparent,rgba(255,255,255,0.5),transparent);transform:skewX(-18deg);transition:left .6s cubic-bezier(.16,.84,.44,1);z-index:1;pointer-events:none;}
+.hero-btn-p:hover::after{left:140%;}
+.hero-btn-p:hover{opacity:.9;transform:translateY(-2px);}
+.hero-btn-s{padding:13px 28px;border-radius:100px;border:1px solid rgba(60,36,16,0.20);color:var(--coffee);font-size:13px;font-weight:500;letter-spacing:.03em;background:rgba(255,255,255,0.50);transition:border-color .18s,color .18s,transform .15s,background .18s;}
+.hero-btn-s:hover{border-color:rgba(180,138,20,0.50);color:var(--gold-hi);background:rgba(255,255,255,0.70);transform:translateY(-2px);}
+.hero-scroll-hint{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  margin-top:clamp(40px,7vh,80px);
+  padding-bottom:clamp(28px,5vh,56px);
+}
+.hero-scroll-label{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--t-faint);}
+.hero-scroll-line{width:1px;height:40px;background:linear-gradient(180deg,rgba(60,36,16,0.30),transparent);}
+/* Stats bar at bottom of hero */
+.hero-stats{
+  display:flex;justify-content:center;gap:0;
+  border-top:1px solid rgba(180,138,20,0.14);
+  margin-top:clamp(28px,5vh,56px);width:100%;
+}
+.hero-stat{flex:1;max-width:240px;padding:24px 20px;text-align:center;position:relative;}
+.hero-stat:not(:last-child)::after{content:'';position:absolute;right:0;top:20%;bottom:20%;width:1px;background:rgba(180,138,20,0.14);}
+.hero-stat .sv{font-family:var(--serif);font-size:clamp(26px,3.5vw,40px);font-weight:400;color:var(--obsidian);line-height:1;}
+.hero-stat .sl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--t-faint);margin-top:6px;}
+
+/* ===== SECTION BASE ===== */
+.section{padding:clamp(64px,10vw,120px) var(--side-pad);}
+.section-inner{max-width:var(--max-w);margin:0 auto;}
+.section-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:10px;}
+.section-title{font-family:var(--serif);font-size:clamp(36px,4.5vw,60px);font-weight:400;color:var(--obsidian);line-height:1.08;margin-bottom:16px;}
+.section-title em{font-style:italic;}
+.section-desc{font-size:15px;color:var(--t-mid);line-height:1.8;max-width:520px;}
+
+/* ===== DIVIDER ===== */
+.divider{border:none;border-top:1px solid var(--border-lt);margin:0;}
+
+/* ===== LATEST WORK / PORTFOLIO GRID ===== */
+.work-section{background:var(--marble);}
+.work-header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px;}
+.work-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  grid-template-rows:auto;
+  gap:12px;
+}
+.work-card{
+  position:relative;overflow:hidden;border-radius:4px;
+  background:var(--cream2);cursor:pointer;
+}
+.work-card:nth-child(1){grid-column:1/2;grid-row:1/3;aspect-ratio:.75;}
+.work-card:nth-child(2){grid-column:2/3;grid-row:1/2;aspect-ratio:1.3;}
+.work-card:nth-child(3){grid-column:3/4;grid-row:1/2;aspect-ratio:1.3;}
+.work-card:nth-child(4){grid-column:2/4;grid-row:2/3;aspect-ratio:2.8;}
+.work-card-img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.16,.84,.44,1);display:block;}
+.work-card:hover .work-card-img{transform:scale(1.06);}
+.work-card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 45%,rgba(14,10,4,0.72) 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:24px;
+  opacity:0;transition:opacity .35s ease;
+}
+.work-card:hover .work-card-overlay{opacity:1;}
+.work-card-title{font-family:var(--serif);font-size:18px;font-weight:500;color:#F8F2E0;line-height:1.2;}
+.work-card-tag{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(220,185,80,0.85);margin-top:4px;}
+/* Gold circle decorations */
+.work-deco{position:absolute;pointer-events:none;z-index:2;}
+.work-deco-ring{position:absolute;border-radius:50%;border:1.5px solid rgba(180,138,20,0.38);pointer-events:none;}
+
+/* ===== SERVICES ===== */
+.services-section{background:var(--platinum);}
+.services-header{text-align:center;margin-bottom:60px;}
+.services-header .section-desc{margin:0 auto;}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border-lt);border:1px solid var(--border-lt);border-radius:8px;overflow:hidden;}
+.svc-card{background:var(--platinum);padding:40px 32px;transition:background .25s;}
+.svc-card:hover{background:var(--marble);}
+.svc-icon{width:44px;height:44px;border-radius:10px;background:rgba(180,138,20,0.09);border:1px solid rgba(180,138,20,0.20);display:flex;align-items:center;justify-content:center;color:var(--gold-hi);font-size:16px;margin-bottom:24px;}
+.svc-title{font-family:var(--serif);font-size:22px;font-weight:500;color:var(--obsidian);margin-bottom:10px;}
+.svc-desc{font-size:13.5px;color:var(--t-mid);line-height:1.78;margin-bottom:20px;}
+.svc-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.svc-chip{font-size:10.5px;font-weight:500;letter-spacing:.04em;padding:4px 10px;border-radius:100px;background:rgba(180,138,20,0.08);color:var(--coffee);border:1px solid rgba(180,138,20,0.18);}
+.svc-learn{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--gold-hi);margin-top:20px;letter-spacing:.04em;text-transform:uppercase;transition:gap .2s;}
+.svc-learn:hover{gap:10px;}
+
+/* ===== ABOUT ===== */
+.about-section{background:var(--cream);}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,96px);align-items:center;}
+.about-img-wrap{position:relative;}
+.about-img-main{width:100%;aspect-ratio:.85;object-fit:cover;border-radius:4px;}
+.about-img-accent{
+  position:absolute;right:-28px;bottom:-28px;
+  width:46%;aspect-ratio:.85;object-fit:cover;border-radius:4px;
+  border:6px solid var(--cream);box-shadow:0 8px 32px rgba(14,12,10,0.14);
+}
+.about-gold-ring{
+  position:absolute;left:-20px;top:10%;
+  width:100px;height:100px;border-radius:50%;
+  border:1.5px solid rgba(180,138,20,0.35);
+  pointer-events:none;
+}
+.about-content .section-label{display:block;margin-bottom:12px;}
+.about-h2{font-family:var(--serif);font-size:clamp(32px,3.8vw,52px);font-weight:400;color:var(--obsidian);line-height:1.1;margin-bottom:24px;}
+.about-h2 em{font-style:italic;color:var(--gold);}
+.about-p{font-size:14.5px;color:var(--t-mid);line-height:1.88;margin-bottom:20px;}
+.about-feats{display:flex;flex-direction:column;gap:12px;margin-bottom:32px;}
+.about-feat{display:flex;align-items:flex-start;gap:12px;}
+.about-feat-ic{width:22px;height:22px;border-radius:50%;background:rgba(180,138,20,0.10);display:flex;align-items:center;justify-content:center;color:var(--gold-hi);font-size:9px;flex-shrink:0;margin-top:2px;}
+.about-feat-txt .ftt{font-size:13px;font-weight:600;color:var(--obsidian);}
+.about-feat-txt .fts{font-size:12.5px;color:var(--t-dim);margin-top:1px;}
+.about-cta{padding:12px 28px;background:var(--gold-grad);color:#1a1206;font-size:13px;font-weight:600;border-radius:100px;box-shadow:0 4px 18px rgba(180,138,20,0.30);display:inline-flex;align-items:center;gap:8px;transition:opacity .18s,transform .15s;}
+.about-cta:hover{opacity:.9;transform:translateY(-2px);}
+
+/* ===== SOLUTIONS TABS ===== */
+.solutions-section{background:var(--marble);}
+.solutions-inner{display:grid;grid-template-columns:220px 1fr;gap:0;border:1px solid var(--border-lt);border-radius:8px;overflow:hidden;}
+.sol-tabs{display:flex;flex-direction:column;border-right:1px solid var(--border-lt);background:rgba(255,255,255,0.55);}
+.sol-tab{
+  padding:18px 20px;font-size:13px;font-weight:500;color:var(--t-mid);
+  cursor:pointer;border:none;background:none;font-family:var(--sans);text-align:left;
+  border-left:3px solid transparent;transition:all .18s;
+  display:flex;align-items:center;gap:10px;
+}
+.sol-tab i{font-size:13px;color:var(--t-faint);transition:color .18s;}
+.sol-tab:hover{color:var(--obsidian);background:var(--gold-bg);}
+.sol-tab.active{color:var(--gold-hi);font-weight:600;background:rgba(180,138,20,0.06);border-left-color:var(--gold-hi);}
+.sol-tab.active i{color:var(--gold-hi);}
+.sol-panel{display:none;padding:40px 44px;}
+.sol-panel.active{display:flex;flex-direction:column;gap:0;}
+.sol-panel-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:10px;}
+.sol-panel-title{font-family:var(--serif);font-size:clamp(22px,2.8vw,34px);font-weight:400;color:var(--obsidian);margin-bottom:14px;line-height:1.15;}
+.sol-panel-desc{font-size:14px;color:var(--t-mid);line-height:1.82;margin-bottom:28px;}
+.sol-panel-stats{display:flex;gap:32px;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--border-lt);}
+.sol-stat .sv{font-family:var(--serif);font-size:26px;font-weight:500;color:var(--obsidian);line-height:1;}
+.sol-stat .sl{font-size:10px;letter-spacing:.10em;text-transform:uppercase;color:var(--t-faint);margin-top:4px;}
+.sol-cta{padding:11px 26px;background:var(--gold-grad);color:#1a1206;font-size:13px;font-weight:600;border-radius:100px;box-shadow:0 3px 14px rgba(180,138,20,0.26);display:inline-flex;align-items:center;gap:8px;align-self:flex-start;transition:opacity .18s,transform .15s;}
+.sol-cta:hover{opacity:.9;transform:translateY(-2px);}
+
+/* ===== TRUST ===== */
+.trust-section{background:var(--obsidian);}
+.trust-header{text-align:center;margin-bottom:56px;}
+.trust-header .section-label{color:rgba(200,160,30,0.75);}
+.trust-header .section-title{color:#F0E8D0;}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(180,138,20,0.10);}
+.trust-item{background:rgba(14,12,10,0.95);padding:36px 28px;text-align:center;transition:background .25s;}
+.trust-item:hover{background:rgba(30,20,10,0.98);}
+.trust-icon{width:52px;height:52px;border-radius:50%;border:1px solid rgba(180,138,20,0.25);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:var(--gold-hi);font-size:18px;}
+.trust-val{font-family:var(--serif);font-size:20px;font-weight:500;color:#F0E8D0;margin-bottom:6px;}
+.trust-lbl{font-size:12px;color:rgba(180,138,20,0.55);line-height:1.6;}
+
+/* ===== ACCORDION PROFILE ===== */
+.acc-section{background:var(--ink);padding:clamp(56px,8vw,96px) var(--side-pad);}
+.acc-inner{max-width:var(--max-w);margin:0 auto;}
+.acc-hd{margin-bottom:40px;}
+.acc-hd .lbl{font-size:10px;letter-spacing:.20em;text-transform:uppercase;color:rgba(200,160,30,0.65);margin-bottom:10px;}
+.acc-hd .atitle{font-family:var(--serif);font-size:clamp(28px,3.5vw,46px);font-weight:300;color:#F0E8D0;line-height:1.1;font-style:italic;}
+.acc-item{border-top:1px solid rgba(180,138,20,0.14);cursor:pointer;}
+.acc-row{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px;}
+.acc-row-title{font-family:var(--serif);font-size:18px;font-weight:400;color:#E8DFC8;display:flex;align-items:center;gap:12px;}
+.acc-mark{font-size:20px;color:var(--gold-hi);font-weight:300;line-height:1;transition:transform .25s;}
+.acc-item.open .acc-mark{transform:rotate(45deg);}
+.acc-chevron{font-size:11px;color:rgba(180,138,20,0.45);transition:transform .25s;flex-shrink:0;}
+.acc-item.open .acc-chevron{transform:rotate(180deg);}
+.acc-body{display:none;overflow:hidden;}
+.acc-item.open .acc-body{display:block;}
+.acc-content{padding:0 0 24px 32px;font-size:14px;color:rgba(230,215,185,0.72);line-height:1.85;}
+.acc-content strong{color:rgba(200,160,30,0.90);font-weight:600;}
+
+/* ===== FOOTER / CONTACT ===== */
+.footer{background:#070503;padding:clamp(48px,8vw,96px) var(--side-pad) 0;}
+.footer-contact-band{
+  background:linear-gradient(135deg,rgba(180,138,20,0.10),rgba(180,138,20,0.03));
+  border:1px solid rgba(180,138,20,0.18);border-radius:8px;
+  padding:clamp(32px,5vw,60px) clamp(24px,5vw,64px);
+  display:flex;align-items:center;justify-content:space-between;gap:32px;
+  margin-bottom:clamp(40px,6vw,72px);
+}
+.contact-band-left .cl-label{font-size:10px;letter-spacing:.20em;text-transform:uppercase;color:rgba(200,160,30,0.65);margin-bottom:10px;}
+.contact-band-left .cl-title{font-family:var(--serif);font-size:clamp(26px,3.5vw,44px);font-weight:300;color:#F0E8D0;line-height:1.1;font-style:italic;}
+.contact-band-right{display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex-shrink:0;}
+.contact-email{font-size:13.5px;color:rgba(200,160,30,0.75);font-style:italic;}
+.contact-btn{padding:13px 32px;background:var(--gold-grad);color:#1a1206;font-size:13px;font-weight:600;border-radius:100px;box-shadow:0 4px 18px rgba(180,138,20,0.30);transition:opacity .18s,transform .15s;}
+.contact-btn:hover{opacity:.9;transform:translateY(-2px);}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(180,138,20,0.10);}
+.f-logo-wrap{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.f-logo-wrap svg{width:36px;height:36px;}
+.f-logo-txt .l1{font-size:11px;font-weight:600;color:rgba(240,232,208,0.80);letter-spacing:.1em;text-transform:uppercase;line-height:1;}
+.f-logo-txt .l2{font-size:11px;font-weight:700;color:var(--gold-hi);letter-spacing:.1em;text-transform:uppercase;line-height:1;}
+.f-logo-txt .l3{font-size:8.5px;color:rgba(180,138,20,0.40);letter-spacing:.18em;text-transform:uppercase;margin-top:2px;}
+.f-tagline{font-family:var(--serif);font-size:17px;font-weight:300;font-style:italic;color:rgba(200,180,130,0.70);line-height:1.5;margin-bottom:20px;}
+.f-cities{font-size:12px;color:rgba(180,138,20,0.50);line-height:1.9;}
+.f-city-dot{margin:0 5px;opacity:.4;}
+.f-col-title{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(200,160,30,0.55);margin-bottom:16px;font-weight:600;}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.f-links li{font-size:13px;color:rgba(220,200,155,0.50);cursor:pointer;transition:color .15s;}
+.f-links li:hover{color:rgba(200,160,30,0.80);}
+.footer-bottom{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:24px 0 40px;}
+.f-disc{font-size:10.5px;color:rgba(180,138,20,0.28);line-height:1.75;max-width:540px;}
+.f-copy{font-size:11px;color:rgba(180,138,20,0.30);white-space:nowrap;flex-shrink:0;}
+
+/* ===== GOLD RING DECORATIONS ===== */
+.ring{position:absolute;border-radius:50%;border:1.5px solid rgba(180,138,20,0.30);pointer-events:none;}
+.ring-fill{position:absolute;border-radius:50%;background:rgba(180,138,20,0.08);pointer-events:none;}
+
+/* ===== SCROLL REVEAL ===== */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+.rv.rv-in{opacity:1;transform:none;}
+.rv-l{opacity:0;transform:translateX(-28px);transition:opacity .7s ease,transform .7s ease;}
+.rv-l.rv-in{opacity:1;transform:none;}
+.rv-r{opacity:0;transform:translateX(28px);transition:opacity .7s ease,transform .7s ease;}
+.rv-r.rv-in{opacity:1;transform:none;}
+.count-up{display:inline-block;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1000px){
+  .about-inner{grid-template-columns:1fr;}
+  .about-img-accent{display:none;}
+  .about-img-main{aspect-ratio:1.4;}
+  .solutions-inner{grid-template-columns:1fr;}
+  .sol-tabs{flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid var(--border-lt);}
+  .sol-tab{border-left:none;border-bottom:3px solid transparent;min-width:120px;justify-content:center;}
+  .sol-tab.active{border-left:none;border-bottom-color:var(--gold-hi);}
+  .work-grid{grid-template-columns:1fr 1fr;}
+  .work-card:nth-child(1){grid-column:1/2;grid-row:1/2;aspect-ratio:1;}
+  .work-card:nth-child(2){grid-column:2/3;grid-row:1/2;aspect-ratio:1;}
+  .work-card:nth-child(3){grid-column:1/2;grid-row:2/3;aspect-ratio:1;}
+  .work-card:nth-child(4){grid-column:2/3;grid-row:2/3;aspect-ratio:1;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .trust-grid{grid-template-columns:1fr 1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .footer-contact-band{flex-direction:column;align-items:flex-start;}
+  .contact-band-right{align-items:flex-start;}
+}
+@media(max-width:680px){
+  .nav-center{display:none;}
+  .nav-burger{display:flex;}
+  .hero-stats{flex-direction:column;align-items:center;}
+  .hero-stat:not(:last-child)::after{display:none;}
+  .services-grid{grid-template-columns:1fr;}
+  .trust-grid{grid-template-columns:1fr;}
+  .work-grid{grid-template-columns:1fr;}
+  .work-card:nth-child(n){grid-column:1/2;grid-row:auto;aspect-ratio:1.3;}
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;}
+  .sol-panel{padding:24px 20px;}
+  .sol-panel-stats{flex-wrap:wrap;gap:20px;}
+  .work-header{flex-direction:column;align-items:flex-start;}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv,.rv-l,.rv-r{opacity:1!important;transform:none!important;transition:none!important;}
+  *{animation:none!important;}
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-bar"><div class="scroll-bar-fill" id="scrollFill"></div></div>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader-wordmark">Count <em>Infinity</em></div>
+  <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#heroSection" data-nav-target="heroSection">
+      <svg viewBox="0 0 100 100" fill="none">
+        <circle cx="38" cy="33" r="15" stroke="#111111" stroke-width="6"/>
+        <path d="M38 18 Q58 4 66 20 Q74 36 58 46 Q42 56 26 67 Q12 77 21 90 Q32 102 54 92" stroke="#D4A820" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="54" cy="79" rx="17" ry="12" stroke="#D4A820" stroke-width="6"/>
+      </svg>
+      <div class="nav-logo-text">
+        <div class="t1">Count</div>
+        <div class="t2">Infinity</div>
+        <div class="t3">Services</div>
+      </div>
+    </a>
+    <div class="nav-center" id="navLinks">
+      <div class="nav-pill-bg" id="navPill"></div>
+      <button class="nav-link active" data-nav-target="heroSection">Home</button>
+      <button class="nav-link" data-nav-target="workSection">Our Work</button>
+      <button class="nav-link" data-nav-target="servicesSection">Services</button>
+      <button class="nav-link" data-nav-target="aboutSection">About</button>
+      <button class="nav-link" data-nav-target="contactSection">Contact</button>
+    </div>
+    <div class="nav-right">
+      <button class="nav-login" id="loginBtn">Login</button>
+      <div class="nav-divider"></div>
+      <button class="nav-cta" data-nav-target="contactSection">Talk to Us</button>
+      <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile-scrim" id="navScrim"></div>
+<div class="nav-mobile-panel" id="navMobilePanel">
+  <button class="nav-link active" data-nav-target="heroSection">Home</button>
+  <button class="nav-link" data-nav-target="workSection">Our Work</button>
+  <button class="nav-link" data-nav-target="servicesSection">Services</button>
+  <button class="nav-link" data-nav-target="aboutSection">About</button>
+  <button class="nav-link" data-nav-target="contactSection">Contact</button>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-scrim" id="loginModal">
+  <div class="modal-card">
+    <button class="modal-close" id="loginClose"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-icon"><i class="fa-solid fa-user-lock"></i></div>
+    <div class="modal-title">Client Login</div>
+    <div class="modal-desc">Your secure portal is on its way. In the meantime, our Solution Managers are one message away.</div>
+    <button class="modal-btn" data-nav-target="contactSection" id="loginContactBtn">Talk to a Solution Manager</button>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker" role="marquee" aria-label="Market data">
+  <div class="ticker-track">
+    <span class="t-item"><span class="t-lbl">Nifty 50</span>24,812 <span class="t-up">▲0.42%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">Sensex</span>81,524 <span class="t-up">▲0.38%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">Bank Nifty</span>52,180 <span class="t-dn">▼0.12%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">India VIX</span>13.45 <span class="t-dn">▼2.1%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">Nifty IT</span>38,220 <span class="t-up">▲1.2%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">Gold</span>₹73,240 <span class="t-up">▲0.3%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">Brent</span>$78.4 <span class="t-dn">▼0.4%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">Bitcoin</span>$104,200 <span class="t-up">▲1.8%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">USD/INR</span><span class="t-neu">84.22</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">S&amp;P 500</span>5,284 <span class="t-up">▲0.6%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">Nasdaq</span>18,440 <span class="t-up">▲0.9%</span></span><span class="t-sep"></span>
+    <!-- duplicate -->
+    <span class="t-item"><span class="t-lbl">Nifty 50</span>24,812 <span class="t-up">▲0.42%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">Sensex</span>81,524 <span class="t-up">▲0.38%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">Bank Nifty</span>52,180 <span class="t-dn">▼0.12%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">India VIX</span>13.45 <span class="t-dn">▼2.1%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">Nifty IT</span>38,220 <span class="t-up">▲1.2%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">Gold</span>₹73,240 <span class="t-up">▲0.3%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">Brent</span>$78.4 <span class="t-dn">▼0.4%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">Bitcoin</span>$104,200 <span class="t-up">▲1.8%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">USD/INR</span><span class="t-neu">84.22</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">S&amp;P 500</span>5,284 <span class="t-up">▲0.6%</span></span><span class="t-sep"></span>
+    <span class="t-item"><span class="t-lbl">Nasdaq</span>18,440 <span class="t-up">▲0.9%</span></span><span class="t-sep"></span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="heroSection">
+  <div class="hero-marble-bg"></div>
+  <div class="hero-eyebrow">India's Enterprise &amp; Wealth Platform</div>
+  <h1 class="hero-h1">
+    Count<br><em>Infinity</em>
+  </h1>
+  <p class="hero-tagline">Capital for growth. Wealth for life.</p>
+  <div class="hero-cta-row">
+    <button class="hero-btn-p" data-nav-target="workSection">Explore Our Work</button>
+    <button class="hero-btn-s" data-nav-target="contactSection">Talk to Us</button>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="hero-scroll-label">Scroll</div>
+    <div class="hero-scroll-line"></div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="sv">₹<span class="count-up" data-count="2400" data-suffix="Cr+">0Cr+</span></div>
+      <div class="sl">AUM Managed</div>
+    </div>
+    <div class="hero-stat">
+      <div class="sv"><span class="count-up" data-count="50000" data-suffix="+">0+</span></div>
+      <div class="sl">Transactions</div>
+    </div>
+    <div class="hero-stat">
+      <div class="sv"><span class="count-up" data-count="100" data-suffix="">0</span></div>
+      <div class="sl">Business Towns</div>
+    </div>
+  </div>
+</section>
+
+<!-- LATEST WORK -->
+<section class="section work-section" id="workSection">
+  <div class="section-inner">
+    <div class="work-header">
+      <div>
+        <div class="section-label rv">Portfolio</div>
+        <h2 class="section-title rv" style="margin-bottom:0;">Latest Work</h2>
+      </div>
+      <p class="section-desc rv" style="max-width:320px;font-size:13.5px;">Solutions deployed across enterprises, HNIs, and growth-stage businesses across India.</p>
+    </div>
+    <div class="work-grid rv">
+      <div class="work-card">
+        <img class="work-card-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800&q=80" alt="Business Owner">
+        <div class="work-card-overlay">
+          <div class="work-card-title">Enterprise Capital Solutions</div>
+          <div class="work-card-tag">Business Loans · LAP</div>
+        </div>
+      </div>
+      <div class="work-card">
+        <img class="work-card-img" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=800&q=80" alt="CXO Wealth">
+        <div class="work-card-overlay">
+          <div class="work-card-title">CXO Wealth Structuring</div>
+          <div class="work-card-tag">PMS · AIF · ESOP Advisory</div>
+        </div>
+      </div>
+      <div class="work-card">
+        <img class="work-card-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" alt="Professionals">
+        <div class="work-card-overlay">
+          <div class="work-card-title">Professional Wealth Building</div>
+          <div class="work-card-tag">SIP · Mutual Funds · Goals</div>
+        </div>
+      </div>
+      <div class="work-card">
+        <img class="work-card-img" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80" alt="Global Investing">
+        <div class="work-card-overlay">
+          <div class="work-card-title">Global Investing &amp; Remittance</div>
+          <div class="work-card-tag">US Equities · LRS · Forex</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services-section" id="servicesSection">
+  <div class="section-inner">
+    <div class="services-header">
+      <div class="section-label rv">What We Do</div>
+      <h2 class="section-title rv">Our Services</h2>
+      <p class="section-desc rv">One platform. Every financial need — from enterprise capital to personal wealth.</p>
+    </div>
+    <div class="services-grid rv">
+      <div class="svc-card">
+        <div class="svc-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <div class="svc-title">Wealth Studio</div>
+        <div class="svc-desc">Curated wealth creation across Mutual Funds, SIPs, PMS, AIFs and Global Markets — knowledge-driven, goal-aligned, free from bias.</div>
+        <div class="svc-chips">
+          <span class="svc-chip">Mutual Funds</span>
+          <span class="svc-chip">SIP Planning</span>
+          <span class="svc-chip">PMS / AIF</span>
+          <span class="svc-chip">Global Investing</span>
+        </div>
+        <div class="svc-learn">Explore <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><i class="fa-solid fa-building-columns"></i></div>
+        <div class="svc-title">Enterprise Studio</div>
+        <div class="svc-desc">Business loans, LAP, working capital, trade finance and startup funding — connected to the right lender at the right terms.</div>
+        <div class="svc-chips">
+          <span class="svc-chip">Business Loans</span>
+          <span class="svc-chip">Working Capital</span>
+          <span class="svc-chip">Trade Finance</span>
+          <span class="svc-chip">Startup Funding</span>
+        </div>
+        <div class="svc-learn">Explore <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><i class="fa-solid fa-user-tie"></i></div>
+        <div class="svc-title">Pocket Banker</div>
+        <div class="svc-desc">A dedicated Solution Manager who speaks your language. Not a call centre, not a bot — a real expert in your corner.</div>
+        <div class="svc-chips">
+          <span class="svc-chip">Dedicated RM</span>
+          <span class="svc-chip">Portfolio Reviews</span>
+          <span class="svc-chip">WhatsApp Support</span>
+          <span class="svc-chip">10+ Languages</span>
+        </div>
+        <div class="svc-learn">Explore <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about-section" id="aboutSection">
+  <div class="section-inner">
+    <div class="about-inner">
+      <div class="about-img-wrap rv rv-l">
+        <div class="about-gold-ring"></div>
+        <img class="about-img-main" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" alt="Count Infinity Team">
+        <img class="about-img-accent" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=500&q=80" alt="Office">
+      </div>
+      <div class="about-content rv rv-r">
+        <span class="section-label">About Us</span>
+        <h2 class="about-h2">Built on trust.<br><em>Driven by outcomes.</em></h2>
+        <p class="about-p">Count Infinity Services is a next-generation financial services platform committed to unlocking the full potential of enterprises, promoters, professionals, and CXOs across India's top 100 business towns.</p>
+        <p class="about-p">We simplify complex financial decisions and help clients advance, secure, and sustain their financial journeys — turning ambition into action, and potential into performance.</p>
+        <div class="about-feats">
+          <div class="about-feat">
+            <div class="about-feat-ic"><i class="fa-solid fa-check"></i></div>
+            <div class="about-feat-txt">
+              <div class="ftt">AMFI Registered &amp; SEBI Compliant</div>
+              <div class="fts">Fully regulated mutual fund distributor operating under RBI &amp; SEBI framework</div>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-ic"><i class="fa-solid fa-check"></i></div>
+            <div class="about-feat-txt">
+              <div class="ftt">25+ Years of BFSI Leadership</div>
+              <div class="fts">Co-founders with deep roots in Standard Chartered, ICICI, IndusInd and Yes Bank</div>
+            </div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-ic"><i class="fa-solid fa-check"></i></div>
+            <div class="about-feat-txt">
+              <div class="ftt">Knowledge-First Philosophy</div>
+              <div class="fts">Every recommendation is backed by our in-house investment committee</div>
+            </div>
+          </div>
+        </div>
+        <button class="about-cta" data-nav-target="contactSection">
+          Get in Touch <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS TABS -->
+<section class="section solutions-section" id="solutionsSection">
+  <div class="section-inner">
+    <div class="section-label rv" style="margin-bottom:10px;">How We Help</div>
+    <h2 class="section-title rv" style="margin-bottom:40px;">Solutions for every need</h2>
+    <div class="solutions-inner rv">
+      <div class="sol-tabs">
+        <button class="sol-tab active" onclick="setSol(0)" id="st0"><i class="fa-solid fa-chart-line"></i>Invest</button>
+        <button class="sol-tab" onclick="setSol(1)" id="st1"><i class="fa-solid fa-building-columns"></i>Raise Capital</button>
+        <button class="sol-tab" onclick="setSol(2)" id="st2"><i class="fa-solid fa-globe"></i>Remit</button>
+        <button class="sol-tab" onclick="setSol(3)" id="st3"><i class="fa-solid fa-book-open"></i>Learn</button>
+        <button class="sol-tab" onclick="setSol(4)" id="st4"><i class="fa-solid fa-user-tie"></i>Talk to RM</button>
+      </div>
+      <div class="sol-panel active" id="sp0">
+        <div class="sol-panel-label">Wealth Studio</div>
+        <div class="sol-panel-title">Invest with intelligence &amp; purpose</div>
+        <div class="sol-panel-desc">Curated wealth creation across Mutual Funds, SIPs, PMS, AIFs, and Global Markets — knowledge-driven, goal-aligned, and free from commission bias. Every recommendation backed by our in-house investment committee.</div>
+        <div class="sol-panel-stats">
+          <div class="sol-stat"><div class="sv">₹2,400Cr+</div><div class="sl">AUM Managed</div></div>
+          <div class="sol-stat"><div class="sv">50,000+</div><div class="sl">Transactions</div></div>
+          <div class="sol-stat"><div class="sv">MF · SIP · PMS · AIF</div><div class="sl">Products</div></div>
+        </div>
+        <button class="sol-cta">Explore Investments <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <div class="sol-panel" id="sp1">
+        <div class="sol-panel-label">Enterprise Studio</div>
+        <div class="sol-panel-title">Raise capital for every stage of growth</div>
+        <div class="sol-panel-desc">Business loans, LAP, working capital, trade finance and startup funding — connected to the right lender at the right terms. No paperwork hassle, no unnecessary friction.</div>
+        <div class="sol-panel-stats">
+          <div class="sol-stat"><div class="sv">₹800Cr+</div><div class="sl">Amount Disbursed</div></div>
+          <div class="sol-stat"><div class="sv">40+ Banks</div><div class="sl">Lender Network</div></div>
+          <div class="sol-stat"><div class="sv">Loans · LAP · WC</div><div class="sl">Products</div></div>
+        </div>
+        <button class="sol-cta">Apply for Loan <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <div class="sol-panel" id="sp2">
+        <div class="sol-panel-label">Global Remittance</div>
+        <div class="sol-panel-title">Remit globally, simply</div>
+        <div class="sol-panel-desc">Send money abroad for education, travel, family or investments under the LRS scheme. Competitive rates, fast execution, full compliance — handled end to end.</div>
+        <div class="sol-panel-stats">
+          <div class="sol-stat"><div class="sv">$250,000</div><div class="sl">LRS Limit/Year</div></div>
+          <div class="sol-stat"><div class="sv">180+ Countries</div><div class="sl">Destinations</div></div>
+          <div class="sol-stat"><div class="sv">Same Day</div><div class="sl">Processing</div></div>
+        </div>
+        <button class="sol-cta">Send Money <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <div class="sol-panel" id="sp3">
+        <div class="sol-panel-label">Knowledge Studio</div>
+        <div class="sol-panel-title">Knowledge that compounds</div>
+        <div class="sol-panel-desc">Webinars, masterclasses, whitepapers and live market briefings — designed to make you a smarter investor and a more informed decision-maker.</div>
+        <div class="sol-panel-stats">
+          <div class="sol-stat"><div class="sv">50+</div><div class="sl">Events/Year</div></div>
+          <div class="sol-stat"><div class="sv">8,000+</div><div class="sl">Members</div></div>
+          <div class="sol-stat"><div class="sv">Live · On-demand</div><div class="sl">Formats</div></div>
+        </div>
+        <button class="sol-cta">Join Knowledge Circle <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <div class="sol-panel" id="sp4">
+        <div class="sol-panel-label">Pocket Banker</div>
+        <div class="sol-panel-title">A relationship manager in your corner</div>
+        <div class="sol-panel-desc">Every Count Infinity client gets a dedicated Solution Manager — a real expert who understands your business, your goals, your language. Available Mon–Sat, in 10+ languages.</div>
+        <div class="sol-panel-stats">
+          <div class="sol-stat"><div class="sv">&lt; 2 hrs</div><div class="sl">Response Time</div></div>
+          <div class="sol-stat"><div class="sv">Mon–Sat</div><div class="sl">Availability</div></div>
+          <div class="sol-stat"><div class="sv">10+ Languages</div><div class="sl">Support</div></div>
+        </div>
+        <button class="sol-cta">Book a Call <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY TRUST US -->
+<section class="section trust-section" id="trustSection">
+  <div class="section-inner">
+    <div class="trust-header">
+      <div class="section-label rv">Why Count Infinity</div>
+      <h2 class="section-title rv">Built on trust.<br><em>Driven by outcomes.</em></h2>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-item rv">
+        <div class="trust-icon"><i class="fa-solid fa-landmark"></i></div>
+        <div class="trust-val">AMFI Registered</div>
+        <div class="trust-lbl">SEBI-compliant mutual fund distributor</div>
+      </div>
+      <div class="trust-item rv">
+        <div class="trust-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="trust-val">Regulated</div>
+        <div class="trust-lbl">AMFI, RBI &amp; SEBI framework compliant</div>
+      </div>
+      <div class="trust-item rv">
+        <div class="trust-icon"><i class="fa-solid fa-users"></i></div>
+        <div class="trust-val"><span class="count-up" data-count="2400" data-suffix="+ Clients">0+ Clients</span></div>
+        <div class="trust-lbl">Across enterprise and wealth segments</div>
+      </div>
+      <div class="trust-item rv">
+        <div class="trust-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div class="trust-val"><span class="count-up" data-count="7" data-suffix=" Cities">0 Cities</span></div>
+        <div class="trust-lbl">Present across India's key business towns</div>
+      </div>
+      <div class="trust-item rv">
+        <div class="trust-icon"><i class="fa-solid fa-user-tie"></i></div>
+        <div class="trust-val">Expert Team</div>
+        <div class="trust-lbl">Avg. 15+ years of BFSI experience</div>
+      </div>
+      <div class="trust-item rv">
+        <div class="trust-icon"><i class="fa-solid fa-lightbulb"></i></div>
+        <div class="trust-val">Knowledge-First</div>
+        <div class="trust-lbl">Data-driven, insight-led recommendations</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTITUTIONAL PROFILE -->
+<div class="acc-section">
+  <div class="acc-inner">
+    <div class="acc-hd">
+      <div class="lbl">Institutional Profile</div>
+      <div class="atitle">Who we are. Why we exist.</div>
+    </div>
+    <div class="acc-item" onclick="toggleAcc(this)">
+      <div class="acc-row">
+        <div class="acc-row-title"><span class="acc-mark">+</span> Vision &amp; Mission</div>
+        <i class="fa-solid fa-chevron-down acc-chevron"></i>
+      </div>
+      <div class="acc-body"><div class="acc-content">
+        <strong>Vision:</strong> To fuel enterprise growth through strategic financial solutions, while <strong>democratising wealth creation</strong> for promoters, professionals, and CXOs across every tier of Indian commerce.<br><br>
+        <strong>Mission:</strong> To be the <strong>financial partner of first choice</strong> for enterprises, promoters, professionals, and CXOs across 100 key business towns — through Count Infinity Centres powered by expert Solution Managers.
+      </div></div>
+    </div>
+    <div class="acc-item" onclick="toggleAcc(this)">
+      <div class="acc-row">
+        <div class="acc-row-title"><span class="acc-mark">+</span> Our 5C Framework</div>
+        <i class="fa-solid fa-chevron-down acc-chevron"></i>
+      </div>
+      <div class="acc-body"><div class="acc-content">
+        <strong>CULTIVATE:</strong> Start your financial journey with solutions tailored to early-stage investors.<br><br>
+        <strong>COLLATE:</strong> Bring structure to your finances — consolidating assets, liabilities, insurance, and investments into a coherent framework.<br><br>
+        <strong>CURATE:</strong> Gain access to premium, custom-curated offerings to take control of your financial future.<br><br>
+        <strong>CREATE:</strong> Solutions that help you build financial independence and do your own thing.<br><br>
+        <strong>CONSULT:</strong> At a crossroads? Let our Solution Managers decode the next steps with clarity and conviction.
+      </div></div>
+    </div>
+    <div class="acc-item" onclick="toggleAcc(this)">
+      <div class="acc-row">
+        <div class="acc-row-title"><span class="acc-mark">+</span> Founders</div>
+        <i class="fa-solid fa-chevron-down acc-chevron"></i>
+      </div>
+      <div class="acc-body"><div class="acc-content">
+        <strong>NAKUL JAIN (Co-Founder &amp; CEO):</strong> A visionary leader with 25+ years of experience across Standard Chartered, ICICI, and IndusInd Bank. A fintech and retail banking veteran driving digital transformation and market expansion.<br><br>
+        <strong>SAIF KHAN (Co-Founder &amp; COO):</strong> Ex-Chief Growth Officer at PayNearby and former Yes Bank Country Head — a trailblazer with over two decades of BFSI expertise renowned for bridging India's urban-rural divide.
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER / CONTACT -->
+<footer class="footer" id="contactSection">
+  <div class="footer-contact-band">
+    <div class="contact-band-left">
+      <div class="cl-label">Get in Touch</div>
+      <div class="cl-title">Ready to begin<br>your journey?</div>
+    </div>
+    <div class="contact-band-right">
+      <div class="contact-email">letsconnect@countinfinity.ai</div>
+      <button class="contact-btn">Talk to a Solution Manager</button>
+    </div>
+  </div>
+  <div class="footer-top">
+    <div>
+      <div class="f-logo-wrap">
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle cx="38" cy="33" r="15" stroke="#F5F0E8" stroke-width="6"/>
+          <path d="M38 18 Q58 4 66 20 Q74 36 58 46 Q42 56 26 67 Q12 77 21 90 Q32 102 54 92" stroke="#D4A820" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="54" cy="79" rx="17" ry="12" stroke="#D4A820" stroke-width="6"/>
+        </svg>
+        <div class="f-logo-txt">
+          <div class="l1">Count</div>
+          <div class="l2">Infinity</div>
+          <div class="l3">Services</div>
+        </div>
+      </div>
+      <div class="f-tagline"><em>Empowering Enterprises.</em><br>Democratising Wealth.</div>
+      <div class="f-cities">
+        Delhi<span class="f-city-dot">·</span>Gurgaon<span class="f-city-dot">·</span>Mumbai<br>
+        Lucknow<span class="f-city-dot">·</span>Bhopal<span class="f-city-dot">·</span>Nashik<span class="f-city-dot">·</span>Noida
+      </div>
+    </div>
+    <div>
+      <div class="f-col-title">Invest</div>
+      <ul class="f-links">
+        <li>Mutual Funds</li><li>SIP Planning</li>
+        <li>PMS / AIF</li><li>Global Investing</li><li>Goal Planning</li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Raise</div>
+      <ul class="f-links">
+        <li>Business Loans</li><li>Working Capital</li>
+        <li>Trade Finance</li><li>Loan Against Property</li><li>Startup Funding</li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-col-title">Legal</div>
+      <ul class="f-links">
+        <li>Privacy Policy</li><li>Terms &amp; Conditions</li>
+        <li>Commission Disclosures</li><li>Disclaimer</li><li>Regulatory Info</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-disc">AMFI-registered Mutual Fund Distributor · Debt Syndication Adviser · Investments are subject to market risk. Please read all scheme-related documents carefully before investing. Past performance is not indicative of future results.</div>
+    <div class="f-copy">© 2026 Count Infinity Services Pvt. Ltd.</div>
+  </div>
+</footer>
+
+<script>
+// PRELOADER
+(function(){
+  var loader = document.getElementById('preloader');
+  function dismiss(){ loader && loader.classList.add('done'); }
+  window.addEventListener('load', function(){ setTimeout(dismiss, 900); });
+  setTimeout(dismiss, 2200);
+})();
+
+// SCROLL PROGRESS
+(function(){
+  var fill = document.getElementById('scrollFill');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement;
+    var pct = (window.scrollY / (h.scrollHeight - h.clientHeight) * 100) || 0;
+    fill.style.width = Math.min(100,pct)+'%';
+  }, {passive:true});
+})();
+
+// NAV SHRINK
+(function(){
+  var nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', function(){
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  }, {passive:true});
+})();
+
+// NAV + MOBILE + LOGIN
+(function(){
+  var allLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav-target]'));
+  var desktopLinks = Array.prototype.slice.call(document.querySelectorAll('#navLinks .nav-link'));
+  var pill = document.getElementById('navPill');
+  var burger = document.getElementById('navBurger');
+  var mobilePanel = document.getElementById('navMobilePanel');
+  var scrim = document.getElementById('navScrim');
+  var nav = document.getElementById('mainNav');
+
+  function closeMobile(){
+    burger.classList.remove('open');
+    mobilePanel.classList.remove('open');
+    scrim.classList.remove('open');
+  }
+  burger.addEventListener('click', function(){
+    var willOpen = !mobilePanel.classList.contains('open');
+    burger.classList.toggle('open', willOpen);
+    mobilePanel.classList.toggle('open', willOpen);
+    scrim.classList.toggle('open', willOpen);
+  });
+  scrim.addEventListener('click', closeMobile);
+
+  function movePill(el){
+    if(!el||!pill) return;
+    pill.style.opacity='1';
+    pill.style.width=el.offsetWidth+'px';
+    pill.style.transform='translateX('+el.offsetLeft+'px)';
+  }
+  function setActive(targetId){
+    desktopLinks.forEach(function(l){ l.classList.toggle('active', l.getAttribute('data-nav-target')===targetId); });
+    var a = desktopLinks.find(function(l){ return l.getAttribute('data-nav-target')===targetId; });
+    if(a) movePill(a);
+  }
+
+  allLinks.forEach(function(link){
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      var targetId = link.getAttribute('data-nav-target');
+      var targetEl = document.getElementById(targetId);
+      closeMobile();
+      if(loginModal && loginModal.classList.contains('open')) closeLogin();
+      if(targetEl){
+        var top = targetEl.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 4;
+        window.scrollTo({top:top, behavior:'smooth'});
+      }
+      setActive(targetId);
+    });
+  });
+
+  // Scroll-based active
+  var sections = ['heroSection','workSection','servicesSection','aboutSection','solutionsSection','trustSection','contactSection'];
+  var sectionEls = sections.map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting) setActive(e.target.id); });
+    }, {threshold:0.01, rootMargin:'-40% 0px -55% 0px'});
+    sectionEls.forEach(function(el){ io.observe(el); });
+  }
+  window.addEventListener('resize', function(){
+    var cur = desktopLinks.find(function(l){ return l.classList.contains('active'); });
+    if(cur) movePill(cur);
+  });
+  setTimeout(function(){ movePill(desktopLinks[0]); }, 300);
+
+  var loginModal = document.getElementById('loginModal');
+  var loginBtn = document.getElementById('loginBtn');
+  var loginClose = document.getElementById('loginClose');
+  function openLogin(){ loginModal.classList.add('open'); }
+  function closeLogin(){ loginModal.classList.remove('open'); }
+  if(loginBtn) loginBtn.addEventListener('click', openLogin);
+  if(loginClose) loginClose.addEventListener('click', closeLogin);
+  if(loginModal) loginModal.addEventListener('click', function(e){ if(e.target===loginModal) closeLogin(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeLogin(); closeMobile(); } });
+})();
+
+// SOLUTIONS TABS
+function setSol(i){
+  for(var j=0;j<5;j++){
+    document.getElementById('st'+j).classList.toggle('active',j===i);
+    document.getElementById('sp'+j).classList.toggle('active',j===i);
+  }
+}
+
+// ACCORDION
+function toggleAcc(item){
+  var was = item.classList.contains('open');
+  document.querySelectorAll('.acc-item').forEach(function(a){ a.classList.remove('open'); });
+  if(!was) item.classList.add('open');
+}
+
+// COUNT-UP
+(function(){
+  var els = document.querySelectorAll('.count-up');
+  function animate(el){
+    var target = parseFloat(el.getAttribute('data-count'))||0;
+    var prefix = el.getAttribute('data-prefix')||'';
+    var suffix = el.getAttribute('data-suffix')||'';
+    var dur=1400, start=null;
+    function step(ts){
+      if(!start) start=ts;
+      var p=Math.min(1,(ts-start)/dur);
+      var eased=1-Math.pow(1-p,3);
+      var val=Math.floor(eased*target);
+      el.textContent=prefix+val.toLocaleString('en-IN')+suffix;
+      if(p<1) requestAnimationFrame(step);
+      else el.textContent=prefix+target.toLocaleString('en-IN')+suffix;
+    }
+    requestAnimationFrame(step);
+  }
+  if(!('IntersectionObserver' in window)){ els.forEach(animate); return; }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ animate(e.target); io.unobserve(e.target); } });
+  },{threshold:0.4});
+  els.forEach(function(el){ io.observe(el); });
+})();
+
+// SCROLL REVEAL
+(function(){
+  var all=Array.prototype.slice.call(document.querySelectorAll('.rv,.rv-l,.rv-r'));
+  all.forEach(function(el,i){ el.style.transitionDelay=(Math.min(i%6,4)*0.09)+'s'; });
+  if(!('IntersectionObserver' in window)){ all.forEach(function(el){ el.classList.add('rv-in'); }); return; }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('rv-in'); io.unobserve(e.target); } });
+  },{threshold:0.10, rootMargin:'0px 0px -40px 0px'});
+  all.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
